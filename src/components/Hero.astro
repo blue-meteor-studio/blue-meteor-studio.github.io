@@ -5,21 +5,13 @@
 import Wordmark from "./Wordmark.astro";
 import { games } from "../data/games";
 import { toLocale, useTranslations } from "../i18n";
+import { seeded } from "../lib/random";
 
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 
 // The stars are placed by a seeded generator, so every build draws the same sky.
-function mulberry32(seed: number) {
-  return () => {
-    seed |= 0;
-    seed = (seed + 0x6d2b79f5) | 0;
-    let n = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    n = (n + Math.imul(n ^ (n >>> 7), 61 | n)) ^ n;
-    return ((n ^ (n >>> 14)) >>> 0) / 4294967296;
-  };
-}
-const random = mulberry32(20261124);
+const random = seeded(20261124);
 const stars = Array.from({ length: 120 }, () => {
   const size = random();
   return {

@@ -1,6 +1,7 @@
-// The site's languages and every string that is not about one game (those are in src/data/games.ts).
+// The site's languages and every string on the site. (The games' titles are the same in every
+// language; they are in src/data/games.ts.)
 // Adding a language: add it to `locales` here and to `i18n.locales` in astro.config.mjs, give it a
-// dictionary below, a folder in src/pages, and its texts in src/data/games.ts.
+// dictionary below and a folder in src/pages.
 
 export const locales = ["en", "ko"] as const;
 export type Locale = (typeof locales)[number];
@@ -27,8 +28,7 @@ const en = {
   meta: {
     title: "Blue Meteor Studio",
     titleSuffix: "Game studio",
-    description:
-      "Blue Meteor Studio is a game studio. We are developing Last Marble Crusher and Ninefall Survivors.",
+    description: "Blue Meteor Studio is a game studio, now developing Last Marble Crusher and Ninefall Survivors.",
   },
   a11y: {
     skip: "Skip to content",
@@ -42,28 +42,30 @@ const en = {
     games: "Games",
   },
   hero: {
-    lead: "We make games.",
+    lead: "A moment of light. A long afterglow.",
     cta: "See the games",
     nowLabel: "In development",
   },
   about: {
     heading: "About",
-    // Trusted markup: <strong> only.
-    statement:
-      "Blue Meteor Studio is a game studio. We are developing two games: <strong>Last Marble Crusher</strong> and <strong>Ninefall Survivors</strong>.",
-    detail:
-      "Last Marble Crusher can already be played in a web browser while it is in development. News about Ninefall Survivors will follow when it is ready.",
+    /** Set large, one line each. */
+    statement: ["Simple rules.", "Weight behind every move."],
+    /** One sentence in parts: where it has to break, it breaks between them first. */
+    detail: [
+      "Blue Meteor Studio starts from rules anyone can learn in a minute,",
+      "and builds them into games that are hard to put down.",
+    ],
   },
   games: {
     heading: "Games",
-    intro: "Both games are in development.",
     status: "In development",
-    play: "Play in your browser",
-    platforms: "Platforms",
-    platformLive: "Playable now",
-    platformPlanned: "In the works",
-    shots: "Screenshots",
-    showShot: "Show screenshot",
+    soon: "Details to be announced.",
+    // The slide show, for screen readers.
+    carousel: "slide show",
+    slide: "slide",
+    choose: "Choose a game",
+    stop: "Stop the slide show",
+    start: "Start the slide show",
   },
   footer: {
     tagline: "Game studio",
@@ -82,7 +84,7 @@ const ko: Dictionary = {
     title: "Blue Meteor Studio",
     titleSuffix: "게임 개발사",
     description:
-      "Blue Meteor Studio는 게임을 만드는 개발사입니다. Last Marble Crusher와 Ninefall Survivors를 개발하고 있습니다.",
+      "Blue Meteor Studio는 게임 개발사입니다. 지금 Last Marble Crusher와 Ninefall Survivors를 개발하고 있습니다.",
   },
   a11y: {
     skip: "본문으로 건너뛰기",
@@ -96,27 +98,24 @@ const ko: Dictionary = {
     games: "대표작",
   },
   hero: {
-    lead: "게임을 만듭니다.",
+    lead: "한순간의 빛, 긴 여운.",
     cta: "대표작 보기",
     nowLabel: "개발 중",
   },
   about: {
     heading: "소개",
-    statement:
-      "Blue Meteor Studio는 게임을 만드는 개발사입니다. 지금은 <strong>Last Marble Crusher</strong>와 <strong>Ninefall Survivors</strong>, 두 게임을 개발하고 있습니다.",
-    detail:
-      "Last Marble Crusher는 개발 중인 버전을 웹 브라우저에서 바로 플레이할 수 있습니다. Ninefall Survivors는 준비되는 대로 소식을 전하겠습니다.",
+    statement: ["규칙은 단순하게,", "손맛은 묵직하게."],
+    detail: ["Blue Meteor Studio는 누구나 금방 익히는 규칙에서 출발해,", "쉽게 손을 놓을 수 없는 게임을 만듭니다."],
   },
   games: {
     heading: "대표작",
-    intro: "두 게임 모두 개발 중입니다.",
     status: "개발 중",
-    play: "웹에서 플레이",
-    platforms: "플랫폼",
-    platformLive: "플레이 가능",
-    platformPlanned: "준비 중",
-    shots: "스크린샷",
-    showShot: "스크린샷 보기",
+    soon: "자세한 내용은 추후 공개합니다.",
+    carousel: "슬라이드 쇼",
+    slide: "슬라이드",
+    choose: "게임 고르기",
+    stop: "슬라이드 쇼 멈추기",
+    start: "슬라이드 쇼 재생",
   },
   footer: {
     tagline: "게임 개발사",

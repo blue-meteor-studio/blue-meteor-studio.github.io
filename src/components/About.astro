@@ -1,4 +1,5 @@
 ---
+// Who the studio is: a statement, set large, and one sentence under it.
 import { toLocale, useTranslations } from "../i18n";
 
 const t = useTranslations(toLocale(Astro.currentLocale));
@@ -8,8 +9,17 @@ const t = useTranslations(toLocale(Astro.currentLocale));
   <div class="about__grid container reveal">
     <h2 class="section-title display">{t.about.heading}</h2>
     <div class="about__text">
-      <p class="about__statement" set:html={t.about.statement}></p>
-      <p class="about__detail">{t.about.detail}</p>
+      <p class="about__statement">{t.about.statement.map((line) => <span>{line}</span>)}</p>
+      <p class="about__detail">
+        {
+          t.about.detail.map((part, index) => (
+            <>
+              {index > 0 && " "}
+              <span>{part}</span>
+            </>
+          ))
+        }
+      </p>
     </div>
   </div>
 </section>
@@ -22,28 +32,35 @@ const t = useTranslations(toLocale(Astro.currentLocale));
 
   .about__grid {
     display: grid;
-    gap: clamp(1.5rem, 4vw, 3rem);
+    gap: clamp(1.75rem, 4vw, 3rem);
   }
 
   .about__statement {
-    max-width: 24em;
-    color: var(--text-soft);
-    font-size: clamp(1.5rem, 3.3vw, 2.375rem);
-    font-weight: 600;
-    line-height: 1.34;
-    letter-spacing: -0.01em;
-  }
-
-  .about__statement :global(strong) {
     color: var(--text);
+    font-size: clamp(2rem, 5vw, 3.5rem);
     font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
   }
 
+  .about__statement span {
+    display: block;
+  }
+
+  /* A short line of the brand's blue between the statement and what follows. */
   .about__detail {
-    max-width: 38em;
-    margin-top: clamp(1.25rem, 3vw, 2rem);
-    color: var(--text-dim);
-    font-size: 1.0625rem;
+    max-width: 30em;
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+    padding-top: clamp(1.75rem, 4vw, 2.5rem);
+    background: linear-gradient(var(--azure), var(--azure)) 0 0 / 2.5rem 2px no-repeat;
+    color: var(--text-soft);
+    font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+    line-height: 1.75;
+  }
+
+  /* Each part keeps together where it can: a line breaks between the parts first. */
+  .about__detail span {
+    display: inline-block;
   }
 
   @media (min-width: 56rem) {

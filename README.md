@@ -2,7 +2,7 @@
 
 Blue Meteor Studio의 웹사이트. <https://blue-meteor-studio.github.io> 에서 볼 수 있다.
 
-한 페이지짜리 사이트다: 소개, 대표작(Last Marble Crusher, Ninefall Survivors), footer.
+한 페이지짜리 사이트다: 소개, 대표작(Last Marble Crusher, Ninefall Survivors), footer. 대표작은 한 번에 한 게임씩 보여 주는 슬라이드 쇼로, 4초마다 다음 게임으로 넘어간다. 두 게임 모두 "개발 중"과 제목만 보여 준다.
 
 ## 빠른 사실
 
@@ -31,10 +31,10 @@ npm run brand      # 로고의 원본에서 brand/ 와 public/ 의 그림을 다
 | `src/pages/` | 주소마다 파일 하나: `index.astro`(영어), `ko/index.astro`(한국어), `404.astro` |
 | `src/components/` | 화면 조각. `Home.astro`가 `Hero` → `About` → `Games`를 차례로 놓는다 |
 | `src/layouts/Base.astro` | 모든 페이지의 틀: `<head>`(제목, 언어별 주소, 공유 카드), 헤더, footer |
-| `src/data/games.ts` | 게임 목록과 게임마다의 문구·스크린샷 (언어별) |
-| `src/i18n/index.ts` | 게임 말고 나머지 문구 전부 (언어별), 언어 목록 |
+| `src/data/games.ts` | 게임 목록: 슬라이드 순서, 제목, 슬라이드 뒤에 그릴 그림의 종류 |
+| `src/i18n/index.ts` | 사이트의 문구 전부 (언어별), 언어 목록 |
+| `src/lib/random.ts` | 빌드할 때마다 같은 값이 나오는 난수. 첫 화면의 별과 구슬 떼 그림이 쓴다 |
 | `src/styles/global.css` | 색과 글꼴 변수, 공통 클래스(`.button`, `.chip`, `.display` …) |
-| `src/assets/games/<게임>/<언어>/` | 스크린샷 원본(1920×1080 WebP). 빌드가 크기별로 줄여 낸다 |
 | `src/assets/fonts/` | 글꼴 파일과 라이선스(OFL): Barlow Condensed(제목), Jost(스튜디오 이름) |
 | `public/` | 그대로 올라가는 파일: 파비콘, 공유 이미지 `og.png`, `robots.txt`. 그림은 `npm run brand`가 만든다 |
 | `brand/` | 로고와 이름 글자형의 원본(`brand/source/`)과 거기서 만든 파일(SVG). 고치는 법은 `brand/README.md` |
@@ -66,10 +66,11 @@ npm run brand      # 로고의 원본에서 brand/ 와 public/ 의 그림을 다
 
 | 하려는 일 | 고칠 곳 |
 |---|---|
-| 게임 소개 문구, 특징, 플랫폼, 플레이 주소 | `src/data/games.ts` |
-| 스크린샷 교체 | `src/assets/games/<게임>/<언어>/`의 파일을 같은 이름으로 바꾼다. 장면을 더하거나 빼면 `src/data/games.ts`의 `shots`도 고친다 |
-| 게임 추가 | `src/data/games.ts`에 `Game`을 하나 더 만들어 `games`에 넣는다. 스크린샷이 있으면 `GameFeature`, 없으면 `GameTeaser`로 그린다(`src/components/Games.astro`) |
-| 소개 문구, 메뉴, footer 문구 | `src/i18n/index.ts` (영어 `en`과 한국어 `ko`를 함께 고친다. 키가 빠지면 타입 검사가 실패한다) |
+| 문구 (첫 화면, 소개, 대표작, 메뉴, footer) | `src/i18n/index.ts` (영어 `en`과 한국어 `ko`를 함께 고친다. 키가 빠지면 타입 검사가 실패한다) |
+| 게임 제목, 슬라이드 순서 | `src/data/games.ts` |
+| 게임 추가 | `src/data/games.ts`에 `Game`을 하나 더 만들어 `games`에 넣는다. 슬라이드와 탭이 하나씩 늘어난다. 슬라이드 뒤의 그림은 `art`로 고른다: `swarm`(구슬 떼), `fall`(떨어지는 빛 아홉 개). 새 그림은 `src/components/GameArt.astro`에 더한다 |
+| 슬라이드 쇼의 넘김 간격(4초)과 넘어가는 시간 | `src/components/Games.astro`의 `SHOW_FOR`, `MOVE_FOR` (밀리초) |
+| 스크린샷, 특징 목록, 웹 플레이 버튼을 다시 보이기 | 2026-12-01에 뺐다. 그 전의 화면 조각(`GameFeature.astro`, `Gallery.astro`, `FeatureIcon.astro`)과 스크린샷(`src/assets/games/`), 문구는 커밋 `fa15feb`에 그대로 있다: `git checkout fa15feb -- <경로>` |
 | 색, 글자 크기 | `src/styles/global.css`의 `:root` 변수 |
 | 로고, 이름 글자형, 아이콘, 공유 이미지 | `brand/README.md`의 표를 따른다. 원본을 고치고 `npm run brand` |
 | 언어 추가 | `src/i18n/index.ts`의 `locales`와 사전, `astro.config.mjs`의 `i18n.locales`와 sitemap, `src/pages/<언어>/index.astro`, `src/data/games.ts`의 언어별 문구 |
