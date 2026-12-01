@@ -23,7 +23,7 @@ export const site = {
   url: "https://blue-meteor-studio.github.io",
   github: "https://github.com/blue-meteor-studio",
   /** Where visitors write to the studio: shown in the About section and the footer. */
-  email: "blue-meteor-studio@gmail.com",
+  email: "blue.meteor.studio@gmail.com",
 } as const;
 
 const en = {
