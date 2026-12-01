@@ -22,13 +22,16 @@ export const site = {
   name: "Blue Meteor Studio",
   url: "https://blue-meteor-studio.github.io",
   github: "https://github.com/blue-meteor-studio",
+  /** Where visitors write to the studio: shown in the About section and the footer. */
+  email: "blue-meteor-studio@gmail.com",
 } as const;
 
 const en = {
   meta: {
     title: "Blue Meteor Studio",
-    titleSuffix: "Game studio",
-    description: "Blue Meteor Studio is a game studio, now developing Last Marble Crusher and Ninefall Survivors.",
+    titleSuffix: "Independent game studio",
+    description:
+      "Blue Meteor Studio is an independent game studio, currently developing Last Marble Crusher and Ninefall Survivors.",
   },
   a11y: {
     skip: "Skip to content",
@@ -42,19 +45,18 @@ const en = {
     games: "Games",
   },
   hero: {
-    lead: "A moment of light. A long afterglow.",
+    lead: "Independent game studio",
     cta: "See the games",
     nowLabel: "In development",
   },
   about: {
     heading: "About",
-    /** Set large, one line each. */
-    statement: ["Simple rules.", "Weight behind every move."],
-    /** One sentence in parts: where it has to break, it breaks between them first. */
-    detail: [
-      "Blue Meteor Studio starts from rules anyone can learn in a minute,",
-      "and builds them into games that are hard to put down.",
+    /** Plain facts: what the studio is, and what it is making now. One sentence to a line. */
+    intro: [
+      "Blue Meteor Studio is an independent game studio.",
+      "We are currently developing Last Marble Crusher and Ninefall Survivors.",
     ],
+    contact: "Contact",
   },
   games: {
     heading: "Games",
@@ -68,7 +70,7 @@ const en = {
     start: "Start the slide show",
   },
   footer: {
-    tagline: "Game studio",
+    tagline: "Independent game studio",
     site: "Site",
     games: "Games",
     elsewhere: "Elsewhere",
@@ -82,9 +84,9 @@ export type Dictionary = Widen<typeof en>;
 const ko: Dictionary = {
   meta: {
     title: "Blue Meteor Studio",
-    titleSuffix: "게임 개발사",
+    titleSuffix: "인디 게임 스튜디오",
     description:
-      "Blue Meteor Studio는 게임 개발사입니다. 지금 Last Marble Crusher와 Ninefall Survivors를 개발하고 있습니다.",
+      "Blue Meteor Studio는 인디 게임 스튜디오입니다. 지금은 Last Marble Crusher와 Ninefall Survivors를 개발하고 있습니다.",
   },
   a11y: {
     skip: "본문으로 건너뛰기",
@@ -98,14 +100,17 @@ const ko: Dictionary = {
     games: "대표작",
   },
   hero: {
-    lead: "한순간의 빛, 긴 여운.",
+    lead: "인디 게임 스튜디오",
     cta: "대표작 보기",
     nowLabel: "개발 중",
   },
   about: {
     heading: "소개",
-    statement: ["규칙은 단순하게,", "손맛은 묵직하게."],
-    detail: ["Blue Meteor Studio는 누구나 금방 익히는 규칙에서 출발해,", "쉽게 손을 놓을 수 없는 게임을 만듭니다."],
+    intro: [
+      "Blue Meteor Studio는 인디 게임 스튜디오입니다.",
+      "지금은 Last Marble Crusher와 Ninefall Survivors를 개발하고 있습니다.",
+    ],
+    contact: "문의",
   },
   games: {
     heading: "대표작",
@@ -118,7 +123,7 @@ const ko: Dictionary = {
     start: "슬라이드 쇼 재생",
   },
   footer: {
-    tagline: "게임 개발사",
+    tagline: "인디 게임 스튜디오",
     site: "사이트",
     games: "게임",
     elsewhere: "채널",

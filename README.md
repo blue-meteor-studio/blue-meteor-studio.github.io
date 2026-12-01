@@ -67,6 +67,7 @@ npm run brand      # 로고의 원본에서 brand/ 와 public/ 의 그림을 다
 | 하려는 일 | 고칠 곳 |
 |---|---|
 | 문구 (첫 화면, 소개, 대표작, 메뉴, footer) | `src/i18n/index.ts` (영어 `en`과 한국어 `ko`를 함께 고친다. 키가 빠지면 타입 검사가 실패한다) |
+| 연락 메일 주소 (소개와 footer에 보인다) | `src/i18n/index.ts`의 `site.email` |
 | 게임 제목, 슬라이드 순서 | `src/data/games.ts` |
 | 게임 추가 | `src/data/games.ts`에 `Game`을 하나 더 만들어 `games`에 넣는다. 슬라이드와 탭이 하나씩 늘어난다. 슬라이드 뒤의 그림은 `art`로 고른다: `swarm`(구슬 떼), `fall`(떨어지는 빛 아홉 개). 새 그림은 `src/components/GameArt.astro`에 더한다 |
 | 슬라이드 쇼의 넘김 간격(4초)과 넘어가는 시간 | `src/components/Games.astro`의 `SHOW_FOR`, `MOVE_FOR` (밀리초) |

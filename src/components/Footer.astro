@@ -24,6 +24,7 @@ const year = new Date().getFullYear();
         <Wordmark class="footer__name" />
       </a>
       <p class="footer__tagline">{t.footer.tagline}</p>
+      <a class="footer__mail" href={`mailto:${site.email}`}>{site.email}</a>
     </div>
 
     <nav class="footer__nav" aria-labelledby="footer-site">
@@ -95,6 +96,20 @@ const year = new Date().getFullYear();
   .footer__tagline {
     margin-top: 1rem;
     color: var(--text-dim);
+  }
+
+  .footer__mail {
+    display: inline-block;
+    margin-top: 0.35rem;
+    color: var(--text-soft);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.15s ease;
+  }
+
+  .footer__mail:hover {
+    color: var(--text);
+    text-decoration: underline;
   }
 
   .footer__nav ul {

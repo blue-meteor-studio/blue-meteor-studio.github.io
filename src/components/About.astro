@@ -1,6 +1,6 @@
 ---
-// Who the studio is: a statement, set large, and one sentence under it.
-import { toLocale, useTranslations } from "../i18n";
+// Who the studio is, in plain words, and where to write to it.
+import { site, toLocale, useTranslations } from "../i18n";
 
 const t = useTranslations(toLocale(Astro.currentLocale));
 ---
@@ -9,17 +9,11 @@ const t = useTranslations(toLocale(Astro.currentLocale));
   <div class="about__grid container reveal">
     <h2 class="section-title display">{t.about.heading}</h2>
     <div class="about__text">
-      <p class="about__statement">{t.about.statement.map((line) => <span>{line}</span>)}</p>
-      <p class="about__detail">
-        {
-          t.about.detail.map((part, index) => (
-            <>
-              {index > 0 && " "}
-              <span>{part}</span>
-            </>
-          ))
-        }
-      </p>
+      <p class="about__intro">{t.about.intro.map((sentence) => <span>{sentence}</span>)}</p>
+      <dl class="about__contact">
+        <dt class="label">{t.about.contact}</dt>
+        <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+      </dl>
     </div>
   </div>
 </section>
@@ -35,32 +29,44 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     gap: clamp(1.75rem, 4vw, 3rem);
   }
 
-  .about__statement {
-    color: var(--text);
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    font-weight: 700;
-    line-height: 1.22;
-    letter-spacing: -0.02em;
+  .about__intro {
+    max-width: 30em;
+    color: var(--text-soft);
+    font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+    font-weight: 500;
+    line-height: 1.6;
   }
 
-  .about__statement span {
+  .about__intro span {
     display: block;
   }
 
-  /* A short line of the brand's blue between the statement and what follows. */
-  .about__detail {
-    max-width: 30em;
-    margin-top: clamp(1.75rem, 4vw, 2.5rem);
-    padding-top: clamp(1.75rem, 4vw, 2.5rem);
-    background: linear-gradient(var(--azure), var(--azure)) 0 0 / 2.5rem 2px no-repeat;
-    color: var(--text-soft);
-    font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
-    line-height: 1.75;
+  .about__intro span:first-child {
+    color: var(--text);
   }
 
-  /* Each part keeps together where it can: a line breaks between the parts first. */
-  .about__detail span {
-    display: inline-block;
+  .about__contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
+    max-width: 39rem;
+    margin-top: clamp(2rem, 5vw, 3rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .about__contact a {
+    color: var(--text);
+    font-size: 1.125rem;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.15s ease;
+  }
+
+  .about__contact a:hover {
+    color: var(--azure);
+    text-decoration: underline;
   }
 
   @media (min-width: 56rem) {
